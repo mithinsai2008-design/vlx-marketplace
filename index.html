@@ -1,53 +1,114 @@
-<!doctype html>
+<!DOCTYPE html>
+  
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#070b16" />
-  <title>VLX — Campus Marketplace</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLX - VIT ka OLX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <style> body{ font-family: 'Poppins', sans-serif; } </style>
 </head>
-<body>
-  <main id="auth-shell" class="auth-shell">
-    <section class="auth-aside">
-      <a class="brand hero-brand" href="#" aria-label="VLX home"><span class="brand-mark"><i></i><i></i><i></i></span>vlx<span>.</span></a>
-      <div class="hero-copy"><p class="eyebrow">VIT STUDENT MARKETPLACE</p><h1>Good things deserve a <em>next life.</em></h1><p>Buy and sell safely with verified people from your campus.</p><div class="secure-note"><i></i> VIT email verified <small>SECURE EXCHANGE</small></div></div>
-    </section>
-    <section class="auth-main">
-      <div id="server-status" class="server-status">Checking secure connection…</div>
-      <div id="login-view" class="auth-view active">
-        <p class="eyebrow">SECURE SIGN UP</p><h2>Join VLX.</h2><p class="subtitle">Your VIT details keep every campus exchange safer.</p>
-        <form id="signup-form" novalidate>
-          <label class="field">Full name<input id="name" type="text" autocomplete="name" placeholder="e.g. Aditi Sharma" /><small id="name-error"></small></label>
-          <label class="field">VIT email<input id="email" type="email" autocomplete="email" placeholder="you@vitstudent.ac.in" /><small id="email-error"></small></label>
-          <label class="field">Phone number<div class="phone-input"><b>+91</b><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98765 43210" maxlength="11" /></div><small id="phone-error"></small></label>
-          <label class="field">Hostel residence<select id="hostel-wing"><option value="">Choose Men’s or Ladies’ Hostel</option><option value="men">Men’s Hostel</option><option value="ladies">Ladies’ Hostel</option></select><small id="hostel-wing-error"></small></label>
-          <label id="hostel-block-field" class="field" hidden>Hostel block<select id="hostel-block" disabled><option value="">Select your hostel block</option></select><small id="hostel-block-error"></small><span class="hint">Used only to support safer on-campus exchanges.</span></label>
-          <button id="signup-submit" class="primary-button" type="submit">Send secure code <span>→</span></button>
-        </form>
-        <p class="legal">By continuing, you agree to VLX’s terms and privacy policy.</p>
-      </div>
-      <div id="otp-view" class="auth-view">
-        <button id="back-login" class="back" type="button">← Back</button><p class="eyebrow">VERIFY YOUR PHONE</p><h2>Confirm it’s you.</h2><p class="subtitle">Enter the six-digit code sent to <strong id="masked-phone"></strong>.</p>
-        <form id="otp-form" novalidate><div class="otp-inputs"><input inputmode="numeric" maxlength="1" aria-label="digit 1" autocomplete="one-time-code" /><input inputmode="numeric" maxlength="1" aria-label="digit 2" /><input inputmode="numeric" maxlength="1" aria-label="digit 3" /><input inputmode="numeric" maxlength="1" aria-label="digit 4" /><input inputmode="numeric" maxlength="1" aria-label="digit 5" /><input inputmode="numeric" maxlength="1" aria-label="digit 6" /></div><p id="otp-message" class="otp-message"></p><button id="verify-submit" class="primary-button" type="submit">Verify and enter VLX <span>→</span></button></form><button id="resend-otp" class="text-button" type="button">Resend code <span id="resend-count"></span></button>
-      </div>
-    </section>
-  </main>
+<body class="bg-[#F8F9FF]">
 
-  <main id="app-shell" class="app-shell" hidden>
-    <aside class="sidebar"><a class="brand" href="#" aria-label="VLX home"><span class="brand-mark"><i></i><i></i><i></i></span>vlx<span>.</span></a><nav><button class="nav active" data-view="home" type="button">⌂ Home</button><button class="nav" data-view="browse" type="button">◇ Browse</button><button class="nav sell" data-view="sell" type="button">＋ Sell an item</button><button class="nav" data-view="profile" type="button">◉ Profile</button></nav><p class="sidebar-note"><i></i> VIT VERIFIED<br /><small>EXCHANGE WITH CONFIDENCE</small></p></aside>
-    <section class="content"><header><div class="mobile-brand brand"><span class="brand-mark"><i></i><i></i><i></i></span>vlx<span>.</span></div><span class="location">⌖ Vellore Campus</span><button id="logout" class="logout" type="button">Log out ↗</button></header>
-      <section id="home-view" class="view active"><div class="heading"><div><p class="eyebrow">CAMPUS MARKET / LIVE</p><h1>Hey, <em id="first-name">Student</em>.</h1></div><p>Find something useful<br />or pass something on.</p></div><label class="search"><span>⌕</span><input id="home-search" type="search" placeholder="Search books, tech, furniture…" /></label><div class="actions"><button data-view="browse" type="button"><i>↘</i><span><small>I WANT TO</small><strong>Buy something</strong><em>Browse campus listings →</em></span></button><button data-view="sell" type="button"><i>↗</i><span><small>I WANT TO</small><strong>Sell something</strong><em>List an item in minutes →</em></span></button></div><div class="section-title"><div><p class="eyebrow">TRENDING NEAR YOU</p><h2>Fresh on campus</h2></div><button data-view="browse" type="button">See all →</button></div><div id="home-listings" class="cards compact"></div></section>
-      <section id="browse-view" class="view"><div class="heading"><div><p class="eyebrow">BUY / DISCOVER</p><h1>Browse listings</h1></div></div><label class="search"><span>⌕</span><input id="browse-search" type="search" placeholder="What are you looking for?" /></label><div id="categories" class="categories"><button class="active" data-category="all" type="button">All</button><button data-category="academics" type="button">Academics</button><button data-category="tech" type="button">Tech</button><button data-category="essentials" type="button">Essentials</button><button data-category="fashion" type="button">Fashion</button><button data-category="other" type="button">Other</button></div><div id="browse-listings" class="cards"></div><p id="no-results" class="empty" hidden>No listings match your search.</p></section>
-      <section id="sell-view" class="view"><div class="heading"><div><p class="eyebrow">SELL / CREATE LISTING</p><h1>List your item</h1><p>It takes less than two minutes.</p></div></div><form id="listing-form" class="listing-form"><label>Item title<input name="title" required placeholder="e.g. Casio scientific calculator" /></label><label>Category<select name="category" required><option value="">Choose category</option><option value="academics">Academics</option><option value="tech">Tech</option><option value="essentials">Essentials</option><option value="fashion">Fashion</option><option value="other">Other</option></select></label><label>Price (₹)<input name="price" required type="number" min="0" placeholder="0" /></label><label>Condition<select name="condition" required><option value="">Choose condition</option><option>New</option><option>Like new</option><option>Good</option><option>Used</option></select></label><label class="wide">Pickup location<input name="location" required placeholder="e.g. SJT, near the food court" /></label><button class="primary-button" type="submit">Publish listing <span>→</span></button><p class="legal">Your listing is saved to the VLX backend.</p></form></section>
-      <section id="product-view" class="view"><button class="back" data-view="browse" type="button">← Back to listings</button><div class="product"><div id="detail-art" class="art tech">⌨</div><div><p id="detail-category" class="eyebrow">TECH · CAMPUS LISTING</p><h1 id="detail-title">Mechanical keyboard</h1><h2 id="detail-price">₹ 1,800</h2><p class="description">Campus-only exchange. Meet in a well-lit public campus location and keep conversations inside the platform when chat is added.</p><div class="seller"><i id="seller-initials">RK</i><span><strong id="detail-seller">Rohan K.</strong><small id="detail-location">Men’s Hostel</small></span><b>✓ VIT verified</b></div><button id="interest" class="primary-button" type="button">I’m interested <span>→</span></button><button id="favorite" class="secondary-button" type="button">♡ Save for later</button></div></div></section>
-      <section id="profile-view" class="view"><div class="heading"><div><p class="eyebrow">ACCOUNT / VERIFIED</p><h1>Your profile</h1></div></div><article class="profile-card"><div id="avatar" class="avatar">VS</div><div><p class="eyebrow">VLX MEMBER</p><h2 id="profile-name">VIT Student</h2><p id="profile-email"></p><span>✓ VIT email verified</span></div></article><div class="stats"><div><b id="stat-listings">0</b><span>Active listings</span></div><div><b id="stat-interests">0</b><span>Interest sent</span></div><div><b id="stat-saved">0</b><span>Saved items</span></div></div><div class="details"><div><small>PHONE</small><strong id="profile-phone"></strong></div><div><small>RESIDENCE</small><strong id="profile-hostel"></strong></div><div><small>SAFETY STATUS</small><strong class="verified">● Verified account</strong></div></div><div class="section-title"><div><p class="eyebrow">MARKETPLACE ACTIVITY</p><h2>Your listings</h2></div><button data-view="sell" type="button">+ Sell an item</button></div><div id="profile-listings" class="profile-listings"><p class="empty">Nothing listed yet.</p></div></section>
-    </section>
-    <nav class="bottom-nav"><button class="active" data-view="home" type="button">⌂<span>Home</span></button><button data-view="browse" type="button">◇<span>Browse</span></button><button data-view="sell" type="button">＋<span>Sell</span></button><button data-view="profile" type="button">◉<span>Profile</span></button></nav>
-  </main>
-  <div id="toast" class="toast" role="status"></div><script src="app.js"></script>
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <h1 class="text-3xl font-bold text-[#003A70]">VLX<span class="text-[#FF6B00]">.</span></h1>
+            
+            <div class="flex-1 max-w-2xl hidden md:flex">
+                <input placeholder="Cycle, Books, Calculator search karo..." class="w-full px-5 py-2.5 rounded-l-full border-2 border-r-0 border-gray-200 bg-[#F8F9FF] outline-none focus:border-[#003A70]">
+                <button class="bg-[#003A70] text-white px-7 rounded-r-full font-semibold">Search</button>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button class="hidden md:block font-semibold text-[#003A70] px-4 py-2 rounded-full border">Login with VIT ID</button>
+                <button class="bg-[#FF6B00] text-white px-6 py-2.5 rounded-full font-bold shadow-lg shadow-orange-200">+ SELL</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CATEGORY CHIPS -->
+    <div class="max-w-7xl mx-auto px-4 py-4 flex gap-3 overflow-auto">
+        <button class="bg-[#003A70] text-white px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap">All</button>
+        <button class="bg-white border px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap">🚲 Cycle</button>
+        <button class="bg-white border px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap">📚 Books</button>
+        <button class="bg-white border px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap">🧮 Calculator</button>
+        <button class="bg-white border px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap">💻 Electronics</button>
+        <button class="bg-white border px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap">🛏️ Hostel Essentials</button>
+    </div>
+
+    <!-- BANNER -->
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="bg-gradient-to-r from-[#003A70] to-[#0056A3] rounded-2xl p-6 text-white flex justify-between items-center">
+            <div>
+                <h2 class="text-2xl font-bold">VIT ka Apna Marketplace</h2>
+                <p class="text-blue-100 text-sm mt-1">Only VIT Students • Verified with VIT Email • Secure Deals</p>
+            </div>
+            <div class="hidden md:block text-5xl">🎓</div>
+        </div>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+        
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border hover:shadow-xl transition">
+            <div class="h-40 bg-gray-100 flex items-center justify-center text-6xl">🚲</div>
+            <div class="p-4">
+                <div class="flex justify-between items-start">
+                    <h3 class="font-bold">Hero Cycle</h3>
+                    <span class="bg-green-100 text-green-700 text-[10px] px-2 py-1 rounded-full font-bold">AVAILABLE</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">Q-Block • Used 6 months</p>
+                <p class="text-xl font-bold mt-2">₹2,500</p>
+                <button class="w-full mt-3 bg-[#FF6B00] text-white py-2 rounded-full font-bold text-sm">Book for ₹5</button>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border hover:shadow-xl transition">
+            <div class="h-40 bg-gray-100 flex items-center justify-center text-6xl">📚</div>
+            <div class="p-4">
+                <div class="flex justify-between items-start">
+                    <h3 class="font-bold">Engineering Books Set</h3>
+                    <span class="bg-orange-100 text-orange-700 text-[10px] px-2 py-1 rounded-full font-bold">BOOKED</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">A-Block • All Sem</p>
+                <p class="text-xl font-bold mt-2">₹800</p>
+                <button class="w-full mt-3 bg-gray-200 text-gray-500 py-2 rounded-full font-bold text-sm">Already Booked</button>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border hover:shadow-xl transition">
+            <div class="h-40 bg-gray-100 flex items-center justify-center text-6xl">🧮</div>
+            <div class="p-4">
+                <div class="flex justify-between items-start">
+                    <h3 class="font-bold">Casio FX-991ES</h3>
+                    <span class="bg-green-100 text-green-700 text-[10px] px-2 py-1 rounded-full font-bold">AVAILABLE</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">SJT • Like New</p>
+                <p class="text-xl font-bold mt-2">₹600</p>
+                <button class="w-full mt-3 bg-[#FF6B00] text-white py-2 rounded-full font-bold text-sm">Book for ₹5</button>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border hover:shadow-xl transition">
+            <div class="h-40 bg-gray-100 flex items-center justify-center text-6xl">🎧</div>
+            <div class="p-4">
+                <div class="flex justify-between items-start">
+                    <h3 class="font-bold">Boat Headphones</h3>
+                    <span class="bg-green-100 text-green-700 text-[10px] px-2 py-1 rounded-full font-bold">AVAILABLE</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">P-Block • 2 months used</p>
+                <p class="text-xl font-bold mt-2">₹1,200</p>
+                <button class="w-full mt-3 bg-[#FF6B00] text-white py-2 rounded-full font-bold text-sm">Book for ₹5</button>
+            </div>
+        </div>
+
+    </div>
+
 </body>
 </html>
