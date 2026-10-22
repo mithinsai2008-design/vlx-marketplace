@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: vlx-marketplace-site
+    buildCommand: echo "No build required"
+    staticPublishPath: .

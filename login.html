@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003A70" />
+  <title>VLX | VIT profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style> body { font-family: Poppins, sans-serif; } </style>
+</head>
+<body class="min-h-screen bg-[#F8F9FF] p-4 sm:p-8">
+  <main class="mx-auto max-w-3xl overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-xl shadow-slate-200/80">
+    <header class="flex items-center justify-between gap-4 bg-[#003A70] p-6 text-white">
+      <div><p class="text-xs font-bold tracking-[.16em] text-blue-200">VIT STUDENT MARKETPLACE</p><h1 class="mt-1 text-2xl font-bold">VLX profile details</h1></div>
+      <a href="index.html" class="shrink-0 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold transition hover:bg-white/25">← Home</a>
+    </header>
+    <form id="profileForm" class="space-y-7 p-6 sm:p-8" novalidate>
+      <section>
+        <h2 class="font-bold text-[#003A70]">1. Where do you stay? <span aria-hidden="true">*</span></h2>
+        <p class="mt-1 text-sm text-slate-500">Choose your VIT Vellore hostel type to see the matching block options.</p>
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <button id="mensBtn" class="hostel-type rounded-2xl border-2 border-slate-200 p-5 text-left transition hover:border-[#003A70]" data-type="men" type="button" aria-pressed="false"><span class="text-2xl" aria-hidden="true">👨‍🎓</span><span class="mt-2 block font-bold">Men's hostel</span><span class="block text-sm text-slate-500">Men's hostel blocks</span></button>
+          <button id="womensBtn" class="hostel-type rounded-2xl border-2 border-slate-200 p-5 text-left transition hover:border-[#003A70]" data-type="women" type="button" aria-pressed="false"><span class="text-2xl" aria-hidden="true">👩‍🎓</span><span class="mt-2 block font-bold">Women's hostel</span><span class="block text-sm text-slate-500">Women's hostel blocks</span></button>
+        </div>
+        <p id="hostelTypeError" class="mt-2 hidden text-sm font-medium text-red-600" role="alert"></p>
+      </section>
+
+      <section id="blockSection" class="hidden">
+        <h2 class="font-bold text-[#003A70]">2. Which hostel block? <span aria-hidden="true">*</span></h2>
+        <div class="mt-4 grid gap-3"><label class="sr-only" for="blockDropdown">Hostel block</label><select id="blockDropdown" required class="w-full rounded-full border-2 border-slate-200 bg-[#F8F9FF] px-5 py-3.5 font-medium outline-none focus:border-[#003A70]"><option value="">Select your hostel block</option></select><label class="sr-only" for="roomNo">Room number</label><input id="roomNo" required maxlength="15" class="w-full rounded-full border-2 border-slate-200 bg-[#F8F9FF] px-5 py-3.5 outline-none focus:border-[#003A70]" placeholder="Room number, for example 304" /></div>
+      </section>
+
+      <section id="detailsSection" class="hidden border-t border-slate-200 pt-7">
+        <h2 class="font-bold text-[#003A70]">3. VIT details <span aria-hidden="true">*</span></h2>
+        <div class="mt-4 grid gap-3"><label class="sr-only" for="fullName">Full name</label><input id="fullName" required maxlength="70" class="w-full rounded-full border-2 border-slate-200 bg-[#F8F9FF] px-5 py-3.5 font-semibold outline-none focus:border-[#003A70]" placeholder="Full name" /><label class="sr-only" for="regNo">VIT registration number</label><input id="regNo" required maxlength="20" class="w-full rounded-full border-2 border-slate-200 bg-[#F8F9FF] px-5 py-3.5 font-bold uppercase outline-none focus:border-[#003A70]" placeholder="VIT registration number, for example 22BCE1234" /><label class="sr-only" for="email">VIT email</label><input id="email" type="email" required class="w-full rounded-full border-2 border-slate-200 bg-[#F8F9FF] px-5 py-3.5 outline-none focus:border-[#003A70]" placeholder="VIT email, for example 22bce1234@vitstudent.ac.in" /></div>
+      </section>
+
+      <section id="phoneSection" class="hidden rounded-2xl border-2 border-dashed border-orange-200 bg-orange-50/60 p-5">
+        <h2 class="font-bold text-[#FF6B00]">4. Contact number <span aria-hidden="true">*</span></h2>
+        <div class="mt-4 flex gap-2"><span class="rounded-full border-2 border-slate-200 bg-white px-4 py-3.5 font-bold">+91</span><label class="min-w-0 flex-1" for="phone"><span class="sr-only">Phone number</span><input id="phone" type="tel" inputmode="numeric" required maxlength="10" class="w-full rounded-full border-2 border-slate-200 bg-white px-5 py-3.5 font-bold outline-none focus:border-[#FF6B00]" placeholder="10-digit phone number" /></label></div>
+        <fieldset class="mt-4 flex flex-wrap gap-2"><legend class="sr-only">Preferred contact method</legend><label class="cursor-pointer rounded-full border bg-white px-4 py-2 text-sm font-medium"><input type="radio" name="contactPreference" value="Call and WhatsApp" checked /> Call and WhatsApp</label><label class="cursor-pointer rounded-full border bg-white px-4 py-2 text-sm font-medium"><input type="radio" name="contactPreference" value="WhatsApp only" /> WhatsApp only</label></fieldset>
+      </section>
+
+      <p id="formError" class="hidden rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700" role="alert"></p>
+      <button id="submitBtn" class="hidden w-full rounded-full bg-[#003A70] py-4 text-lg font-bold text-white transition hover:bg-[#002d58]" type="submit">Save and continue →</button>
+    </form>
+  </main>
+
+  <script>
+    const HOSTELS = {
+      men: ['A-Block (ALBERT EINSTEIN)', 'B-Block (SWAMI VIVEKANANDA)', 'C-Block (RABINDRANATH TAGORE)', 'D-Block (NELSON MANDELA)', 'E-Block (SIR C. V. RAMAN)', 'F-Block (SRINIVASA RAMANUJAN)', 'G-Block (SOCRATES)', 'H-Block (JOHN F. KENNEDY)', 'J-Block (JOHN F. KENNEDY - 2)', 'K-Block (DR. S. RADHAKRISHNAN)', 'L-Block (NETAJI SUBHAS CHANDRA BOSE)', 'M-Block (QUAID-E-MILLAT)', 'N-Block (CHARLES DARWIN)', 'P-Block (SARDAR PATEL)', 'Q-Block (ATTA BIHARI VAJPAYEE)', 'R-Block (M. KARUNANIDHI)', 'S-Block (A. P. J. ABDUL KALAM)', 'T-Block (JAGADISH CHANDRA BOSE)'],
+      women: ['A-Block (INDIRA GANDHI)', 'C-Block (MOTHER TERESA)', 'D-Block (JHANSI RANI)', 'E-Block (IDA SCUDDER)', 'F-Block (AUNG SAN SUU KYI / SAROJINI NAIDU)', 'J-Block (SAROJINI NAIDU)']
+    };
+    let selectedHostelType = '';
+    const $ = id => document.getElementById(id);
+    const reveal = () => ['blockSection', 'detailsSection', 'phoneSection', 'submitBtn'].forEach(id => $(id).classList.remove('hidden'));
+    function chooseHostel(type) {
+      selectedHostelType = type; reveal();
+      document.querySelectorAll('.hostel-type').forEach(button => { const active = button.dataset.type === type; button.setAttribute('aria-pressed', active); button.classList.toggle('border-[#003A70]', active); button.classList.toggle('bg-blue-50', active); button.classList.toggle('border-slate-200', !active); });
+      $('hostelTypeError').classList.add('hidden'); $('blockDropdown').innerHTML = '<option value="">Select your hostel block</option>' + HOSTELS[type].map(block => `<option value="${block}">${block}</option>`).join('');
+    }
+    document.querySelectorAll('.hostel-type').forEach(button => button.addEventListener('click', () => chooseHostel(button.dataset.type)));
+    $('regNo').addEventListener('input', event => event.target.value = event.target.value.toUpperCase()); $('phone').addEventListener('input', event => event.target.value = event.target.value.replace(/\D/g, ''));
+    $('profileForm').addEventListener('submit', event => {
+      event.preventDefault(); const formError = $('formError'); formError.classList.add('hidden');
+      if (!selectedHostelType) { $('hostelTypeError').textContent = 'Choose a hostel type to continue.'; $('hostelTypeError').classList.remove('hidden'); return; }
+      const email = $('email').value.trim().toLowerCase(); const phone = $('phone').value.trim();
+      if (!$('profileForm').checkValidity()) { formError.textContent = 'Please complete all required details.'; formError.classList.remove('hidden'); $('profileForm').reportValidity(); return; }
+      if (!/^[^\s@]+@vit(student)?\.ac\.in$/i.test(email)) { formError.textContent = 'Use a valid VIT email address ending in vit.ac.in or vitstudent.ac.in.'; formError.classList.remove('hidden'); return; }
+      if (!/^\d{10}$/.test(phone)) { formError.textContent = 'Enter a valid 10-digit Indian phone number.'; formError.classList.remove('hidden'); return; }
+      const profile = { name: $('fullName').value.trim(), regNo: $('regNo').value.trim(), email, hostelType: selectedHostelType, hostelBlock: $('blockDropdown').value, roomNo: $('roomNo').value.trim(), phone, contactPreference: document.querySelector('input[name="contactPreference"]:checked').value };
+      localStorage.setItem('vlx-profile-v1', JSON.stringify(profile)); window.location.href = new URLSearchParams(location.search).get('next') === 'sell' ? 'index.html?sell=1' : 'index.html';
+    });
+  </script>
+</body>
+</html>

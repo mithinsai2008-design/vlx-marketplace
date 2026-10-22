@@ -1,114 +1,146 @@
 <!DOCTYPE html>
-  
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VLX - VIT ka OLX</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-    <style> body{ font-family: 'Poppins', sans-serif; } </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003A70" />
+  <title>VLX | VIT Marketplace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: Poppins, sans-serif; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { scrollbar-width: none; }
+    dialog::backdrop { background: rgb(15 23 42 / .55); backdrop-filter: blur(3px); }
+  </style>
 </head>
-<body class="bg-[#F8F9FF]">
-
-    <!-- NAVBAR -->
-    <nav class="bg-white border-b sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-            <h1 class="text-3xl font-bold text-[#003A70]">VLX<span class="text-[#FF6B00]">.</span></h1>
-            
-            <div class="flex-1 max-w-2xl hidden md:flex">
-                <input placeholder="Cycle, Books, Calculator search karo..." class="w-full px-5 py-2.5 rounded-l-full border-2 border-r-0 border-gray-200 bg-[#F8F9FF] outline-none focus:border-[#003A70]">
-                <button class="bg-[#003A70] text-white px-7 rounded-r-full font-semibold">Search</button>
-            </div>
-
-            <div class="flex items-center gap-3">
-                <button class="hidden md:block font-semibold text-[#003A70] px-4 py-2 rounded-full border">Login with VIT ID</button>
-                <button class="bg-[#FF6B00] text-white px-6 py-2.5 rounded-full font-bold shadow-lg shadow-orange-200">+ SELL</button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- CATEGORY CHIPS -->
-    <div class="max-w-7xl mx-auto px-4 py-4 flex gap-3 overflow-auto">
-        <button class="bg-[#003A70] text-white px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap">All</button>
-        <button class="bg-white border px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap">🚲 Cycle</button>
-        <button class="bg-white border px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap">📚 Books</button>
-        <button class="bg-white border px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap">🧮 Calculator</button>
-        <button class="bg-white border px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap">💻 Electronics</button>
-        <button class="bg-white border px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap">🛏️ Hostel Essentials</button>
+<body class="min-h-screen bg-[#F8F9FF] text-slate-900">
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-5">
+      <a href="index.html" class="shrink-0 text-3xl font-extrabold tracking-tight text-[#003A70]" aria-label="VLX home">VLX<span class="text-[#FF6B00]">.</span></a>
+      <form id="searchForm" class="hidden min-w-0 flex-1 md:flex" role="search">
+        <label for="searchInput" class="sr-only">Search listings</label>
+        <input id="searchInput" class="min-w-0 flex-1 rounded-l-full border-2 border-r-0 border-slate-200 bg-[#F8F9FF] px-5 py-2.5 text-sm outline-none transition focus:border-[#003A70]" placeholder="Search cycles, books, calculators..." autocomplete="off" />
+        <button class="rounded-r-full bg-[#003A70] px-7 font-semibold text-white transition hover:bg-[#002d58]" type="submit">Search</button>
+      </form>
+      <div class="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+        <button id="loginButton" class="hidden rounded-full border border-slate-200 px-4 py-2 font-semibold text-[#003A70] transition hover:border-[#003A70] hover:bg-blue-50 md:block" type="button">Login with VIT ID</button>
+        <button id="sellButton" class="rounded-full bg-[#FF6B00] px-4 py-2.5 font-bold text-white shadow-lg shadow-orange-200 transition hover:bg-[#e85e00] sm:px-6" type="button">+ SELL</button>
+      </div>
     </div>
+    <form id="mobileSearchForm" class="mx-auto flex max-w-7xl gap-2 px-4 pb-3 md:hidden" role="search">
+      <label for="mobileSearchInput" class="sr-only">Search listings</label>
+      <input id="mobileSearchInput" class="min-w-0 flex-1 rounded-full border-2 border-slate-200 bg-[#F8F9FF] px-5 py-2.5 text-sm outline-none focus:border-[#003A70]" placeholder="Search the marketplace" autocomplete="off" />
+      <button class="rounded-full bg-[#003A70] px-4 font-semibold text-white" type="submit">Search</button>
+    </form>
+  </header>
 
-    <!-- BANNER -->
-    <div class="max-w-7xl mx-auto px-4">
-        <div class="bg-gradient-to-r from-[#003A70] to-[#0056A3] rounded-2xl p-6 text-white flex justify-between items-center">
-            <div>
-                <h2 class="text-2xl font-bold">VIT ka Apna Marketplace</h2>
-                <p class="text-blue-100 text-sm mt-1">Only VIT Students • Verified with VIT Email • Secure Deals</p>
-            </div>
-            <div class="hidden md:block text-5xl">🎓</div>
-        </div>
-    </div>
+  <main class="mx-auto max-w-7xl px-4 pb-10">
+    <section class="hide-scrollbar flex gap-3 overflow-x-auto py-5" aria-label="Product categories">
+      <button class="category-chip rounded-full bg-[#003A70] px-5 py-2 text-sm font-semibold text-white" data-category="all" type="button">All</button>
+      <button class="category-chip whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium transition hover:border-[#003A70]" data-category="cycle" type="button">🚲 Cycle</button>
+      <button class="category-chip whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium transition hover:border-[#003A70]" data-category="books" type="button">📚 Books</button>
+      <button class="category-chip whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium transition hover:border-[#003A70]" data-category="calculator" type="button">🧮 Calculator</button>
+      <button class="category-chip whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium transition hover:border-[#003A70]" data-category="electronics" type="button">💻 Electronics</button>
+      <button class="category-chip whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium transition hover:border-[#003A70]" data-category="essentials" type="button">🛏️ Hostel Essentials</button>
+    </section>
 
-    <!-- PRODUCT GRID -->
-    <div class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4">
-        
-        <!-- Card 1 -->
-        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border hover:shadow-xl transition">
-            <div class="h-40 bg-gray-100 flex items-center justify-center text-6xl">🚲</div>
-            <div class="p-4">
-                <div class="flex justify-between items-start">
-                    <h3 class="font-bold">Hero Cycle</h3>
-                    <span class="bg-green-100 text-green-700 text-[10px] px-2 py-1 rounded-full font-bold">AVAILABLE</span>
-                </div>
-                <p class="text-xs text-gray-500 mt-1">Q-Block • Used 6 months</p>
-                <p class="text-xl font-bold mt-2">₹2,500</p>
-                <button class="w-full mt-3 bg-[#FF6B00] text-white py-2 rounded-full font-bold text-sm">Book for ₹5</button>
-            </div>
-        </div>
+    <section class="flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#003A70] to-[#0056A3] p-6 text-white shadow-lg shadow-blue-100 sm:p-7" aria-label="VLX introduction">
+      <div>
+        <p class="mb-1 text-xs font-semibold tracking-[.18em] text-blue-100">VIT STUDENT MARKETPLACE</p>
+        <h1 class="text-2xl font-bold sm:text-3xl">Your VIT Marketplace</h1>
+        <p class="mt-1 text-sm text-blue-100 sm:text-base">VIT students only • VIT email verified • Secure campus deals</p>
+      </div>
+      <span class="hidden text-5xl sm:block" aria-hidden="true">🎓</span>
+    </section>
 
-        <!-- Card 2 -->
-        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border hover:shadow-xl transition">
-            <div class="h-40 bg-gray-100 flex items-center justify-center text-6xl">📚</div>
-            <div class="p-4">
-                <div class="flex justify-between items-start">
-                    <h3 class="font-bold">Engineering Books Set</h3>
-                    <span class="bg-orange-100 text-orange-700 text-[10px] px-2 py-1 rounded-full font-bold">BOOKED</span>
-                </div>
-                <p class="text-xs text-gray-500 mt-1">A-Block • All Sem</p>
-                <p class="text-xl font-bold mt-2">₹800</p>
-                <button class="w-full mt-3 bg-gray-200 text-gray-500 py-2 rounded-full font-bold text-sm">Already Booked</button>
-            </div>
-        </div>
+    <section class="mt-7" aria-labelledby="listingHeading">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div><h2 id="listingHeading" class="text-xl font-bold text-[#003A70]">Browse listings</h2><p id="resultCount" class="text-sm text-slate-500" aria-live="polite"></p></div>
+        <button id="clearFilters" class="hidden rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-[#003A70] hover:bg-blue-50" type="button">Clear filters</button>
+      </div>
+      <div id="listingGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+      <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center"><p class="text-3xl" aria-hidden="true">🔎</p><h3 class="mt-3 font-bold text-[#003A70]">No listings found</h3><p class="mt-1 text-sm text-slate-500">Try another search term or category.</p></div>
+    </section>
+  </main>
 
-        <!-- Card 3 -->
-        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border hover:shadow-xl transition">
-            <div class="h-40 bg-gray-100 flex items-center justify-center text-6xl">🧮</div>
-            <div class="p-4">
-                <div class="flex justify-between items-start">
-                    <h3 class="font-bold">Casio FX-991ES</h3>
-                    <span class="bg-green-100 text-green-700 text-[10px] px-2 py-1 rounded-full font-bold">AVAILABLE</span>
-                </div>
-                <p class="text-xs text-gray-500 mt-1">SJT • Like New</p>
-                <p class="text-xl font-bold mt-2">₹600</p>
-                <button class="w-full mt-3 bg-[#FF6B00] text-white py-2 rounded-full font-bold text-sm">Book for ₹5</button>
-            </div>
-        </div>
+  <dialog id="sellDialog" class="w-[min(94vw,38rem)] rounded-3xl border-0 bg-white p-0 shadow-2xl">
+    <form id="sellForm" class="p-6 sm:p-8" method="dialog">
+      <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-bold tracking-[.16em] text-[#FF6B00]">SELL ON VLX</p><h2 class="mt-1 text-2xl font-bold text-[#003A70]">Create a listing</h2></div><button class="rounded-full p-2 text-slate-500 hover:bg-slate-100" type="button" data-close="sellDialog" aria-label="Close sell form">✕</button></div>
+      <p class="mt-2 text-sm text-slate-500">Your listing stays in this browser until a backend is connected.</p>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <label class="sm:col-span-2 text-sm font-semibold text-slate-700">Item title<input id="itemTitle" required maxlength="70" class="mt-1.5 w-full rounded-xl border-2 border-slate-200 bg-[#F8F9FF] px-4 py-3 outline-none focus:border-[#003A70]" placeholder="Example: Study table lamp" /></label>
+        <label class="text-sm font-semibold text-slate-700">Category<select id="itemCategory" required class="mt-1.5 w-full rounded-xl border-2 border-slate-200 bg-[#F8F9FF] px-4 py-3 outline-none focus:border-[#003A70]"><option value="">Choose a category</option><option value="cycle">Cycle</option><option value="books">Books</option><option value="calculator">Calculator</option><option value="electronics">Electronics</option><option value="essentials">Hostel essentials</option></select></label>
+        <label class="text-sm font-semibold text-slate-700">Price (₹)<input id="itemPrice" required min="1" type="number" class="mt-1.5 w-full rounded-xl border-2 border-slate-200 bg-[#F8F9FF] px-4 py-3 outline-none focus:border-[#003A70]" placeholder="500" /></label>
+        <label class="text-sm font-semibold text-slate-700">Condition<select id="itemCondition" required class="mt-1.5 w-full rounded-xl border-2 border-slate-200 bg-[#F8F9FF] px-4 py-3 outline-none focus:border-[#003A70]"><option value="">Choose condition</option><option>Like new</option><option>Good</option><option>Used</option></select></label>
+        <label class="text-sm font-semibold text-slate-700">Pickup area<input id="itemLocation" required maxlength="45" class="mt-1.5 w-full rounded-xl border-2 border-slate-200 bg-[#F8F9FF] px-4 py-3 outline-none focus:border-[#003A70]" placeholder="Example: Q-Block" /></label>
+      </div>
+      <p id="sellError" class="mt-4 min-h-5 text-sm font-medium text-red-600" aria-live="polite"></p><button class="mt-2 w-full rounded-full bg-[#FF6B00] px-5 py-3.5 font-bold text-white transition hover:bg-[#e85e00]" type="submit">Publish listing</button>
+    </form>
+  </dialog>
 
-        <!-- Card 4 -->
-        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border hover:shadow-xl transition">
-            <div class="h-40 bg-gray-100 flex items-center justify-center text-6xl">🎧</div>
-            <div class="p-4">
-                <div class="flex justify-between items-start">
-                    <h3 class="font-bold">Boat Headphones</h3>
-                    <span class="bg-green-100 text-green-700 text-[10px] px-2 py-1 rounded-full font-bold">AVAILABLE</span>
-                </div>
-                <p class="text-xs text-gray-500 mt-1">P-Block • 2 months used</p>
-                <p class="text-xl font-bold mt-2">₹1,200</p>
-                <button class="w-full mt-3 bg-[#FF6B00] text-white py-2 rounded-full font-bold text-sm">Book for ₹5</button>
-            </div>
-        </div>
+  <dialog id="profileDialog" class="w-[min(94vw,30rem)] rounded-3xl border-0 bg-white p-0 shadow-2xl">
+    <section class="p-6 sm:p-8" aria-labelledby="profileTitle"><div class="flex justify-between gap-4"><div><p class="text-xs font-bold tracking-[.16em] text-[#FF6B00]">VLX PROFILE</p><h2 id="profileTitle" class="mt-1 text-2xl font-bold text-[#003A70]">Your VIT details</h2></div><button class="rounded-full p-2 text-slate-500 hover:bg-slate-100" type="button" data-close="profileDialog" aria-label="Close profile">✕</button></div><dl id="profileDetails" class="mt-6 divide-y divide-slate-100 rounded-2xl border border-slate-100 bg-slate-50 px-4"></dl><button id="signOutButton" class="mt-5 w-full rounded-full border border-slate-200 px-5 py-3 font-bold text-[#003A70] hover:bg-blue-50" type="button">Sign out from this browser</button></section>
+  </dialog>
+  <dialog id="loginDialog" class="w-[min(94vw,46rem)] rounded-3xl border-0 bg-white p-0 shadow-2xl">
+    <form id="profileForm" class="p-6 sm:p-8" novalidate>
+      <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-bold tracking-[.16em] text-[#FF6B00]">WELCOME TO VLX</p><h2 class="mt-1 text-2xl font-bold text-[#003A70]">Set up your VIT profile</h2><p class="mt-1 text-sm text-slate-500">Your details stay in this browser until a secure backend is connected.</p></div><button class="rounded-full p-2 text-slate-500 hover:bg-slate-100" type="button" data-close="loginDialog" aria-label="Close login">✕</button></div>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <label class="text-sm font-semibold text-slate-700">Full name<input id="profileName" required maxlength="70" class="mt-1.5 w-full rounded-xl border-2 border-slate-200 bg-[#F8F9FF] px-4 py-3 outline-none focus:border-[#003A70]" placeholder="Your full name" /></label>
+        <label class="text-sm font-semibold text-slate-700">VIT registration number<input id="profileRegNo" required maxlength="20" class="mt-1.5 w-full rounded-xl border-2 border-slate-200 bg-[#F8F9FF] px-4 py-3 uppercase outline-none focus:border-[#003A70]" placeholder="22BCE1234" /></label>
+        <label class="sm:col-span-2 text-sm font-semibold text-slate-700">VIT email<input id="profileEmail" required type="email" class="mt-1.5 w-full rounded-xl border-2 border-slate-200 bg-[#F8F9FF] px-4 py-3 outline-none focus:border-[#003A70]" placeholder="name@vitstudent.ac.in" /></label>
+        <fieldset class="sm:col-span-2"><legend class="text-sm font-semibold text-slate-700">Hostel residence</legend><div class="mt-2 grid grid-cols-2 gap-3"><label class="cursor-pointer rounded-xl border-2 border-[#003A70] bg-blue-50 p-3 text-sm font-bold text-[#003A70]"><input class="mr-2" name="hostelType" value="men" type="radio" checked />Men's block</label><label class="cursor-pointer rounded-xl border-2 border-slate-200 p-3 text-sm font-bold text-slate-700"><input class="mr-2" name="hostelType" value="women" type="radio" />Women's block</label></div></fieldset>
+        <label class="text-sm font-semibold text-slate-700">Hostel block<select id="profileHostelBlock" required class="mt-1.5 w-full rounded-xl border-2 border-slate-200 bg-[#F8F9FF] px-4 py-3 outline-none focus:border-[#003A70]"></select></label>
+        <label class="text-sm font-semibold text-slate-700">Room number<input id="profileRoomNo" required maxlength="10" class="mt-1.5 w-full rounded-xl border-2 border-slate-200 bg-[#F8F9FF] px-4 py-3 outline-none focus:border-[#003A70]" placeholder="Example: 304" /></label>
+        <label class="text-sm font-semibold text-slate-700">Phone number<input id="profilePhone" required inputmode="numeric" class="mt-1.5 w-full rounded-xl border-2 border-slate-200 bg-[#F8F9FF] px-4 py-3 outline-none focus:border-[#003A70]" placeholder="10-digit mobile number" /></label>
+        <label class="text-sm font-semibold text-slate-700">Contact preference<select id="profileContact" class="mt-1.5 w-full rounded-xl border-2 border-slate-200 bg-[#F8F9FF] px-4 py-3 outline-none focus:border-[#003A70]"><option>Call + WhatsApp</option><option>WhatsApp only</option></select></label>
+      </div>
+      <p id="profileError" class="mt-4 min-h-5 text-sm font-medium text-red-600" aria-live="polite"></p><button class="w-full rounded-full bg-[#003A70] px-5 py-3.5 font-bold text-white transition hover:bg-[#002d58]" type="submit">Save profile and continue</button>
+    </form>
+  </dialog>
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-xl" role="status"></div>
 
-    </div>
-
+  <script>
+    const STORAGE_KEYS = { profile: 'vlx-profile-v1', listings: 'vlx-listings-v1', bookings: 'vlx-bookings-v1' };
+    const seedListings = [
+      { id: 'hero-cycle', title: 'Hero Cycle', category: 'cycle', icon: '🚲', location: 'Q-Block', detail: 'Used 6 months', price: 2500, status: 'available' },
+      { id: 'engineering-books', title: 'Engineering Books Set', category: 'books', icon: '📚', location: 'A-Block', detail: 'All semesters', price: 800, status: 'booked' },
+      { id: 'casio', title: 'Casio FX-991ES', category: 'calculator', icon: '🧮', location: 'SJT', detail: 'Like new', price: 600, status: 'available' },
+      { id: 'boat-headphones', title: 'Boat Headphones', category: 'electronics', icon: '🎧', location: 'P-Block', detail: 'Used 2 months', price: 1200, status: 'available' }
+    ];
+    const categoryIcons = { cycle: '🚲', books: '📚', calculator: '🧮', electronics: '💻', essentials: '🛏️' };
+    let selectedCategory = 'all'; let searchTerm = ''; let toastTimer;
+    const getJson = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+    const setJson = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+    const getListings = () => [...getJson(STORAGE_KEYS.listings, []), ...seedListings];
+    const getBookings = () => getJson(STORAGE_KEYS.bookings, []);
+    const money = amount => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
+    const escapeHtml = value => String(value).replace(/[&<>'"]/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' })[char]);
+    function showToast(message) { const toast = document.getElementById('toast'); toast.textContent = message; toast.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200); }
+    function activeListings() { return getListings().filter(item => (selectedCategory === 'all' || item.category === selectedCategory) && `${item.title} ${item.location} ${item.detail} ${item.category}`.toLowerCase().includes(searchTerm.toLowerCase())); }
+    function listingCard(item) { const isBooked = item.status === 'booked' || getBookings().includes(item.id); const statusText = isBooked ? 'BOOKED' : 'AVAILABLE'; const statusStyle = isBooked ? 'bg-orange-100 text-orange-700' : 'bg-emerald-100 text-emerald-700'; return `<article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl"><div class="flex h-40 items-center justify-center bg-slate-100 text-6xl" aria-hidden="true">${item.icon || categoryIcons[item.category] || '📦'}</div><div class="p-5"><div class="flex items-start justify-between gap-2"><h3 class="leading-tight font-bold">${escapeHtml(item.title)}</h3><span class="shrink-0 rounded-full ${statusStyle} px-2 py-1 text-[10px] font-bold">${statusText}</span></div><p class="mt-2 text-xs text-slate-500">${escapeHtml(item.location)} • ${escapeHtml(item.detail)}</p><p class="mt-3 text-2xl font-extrabold">${money(item.price)}</p><button class="book-button mt-4 w-full rounded-full py-2.5 text-sm font-bold transition ${isBooked ? 'cursor-not-allowed bg-slate-200 text-slate-500' : 'bg-[#FF6B00] text-white hover:bg-[#e85e00]'}" data-id="${item.id}" ${isBooked ? 'disabled' : ''} type="button">${isBooked ? 'Already booked' : 'Book for ₹5'}</button></div></article>`; }
+    function renderListings() { const listings = activeListings(); document.getElementById('listingGrid').innerHTML = listings.map(listingCard).join(''); document.getElementById('emptyState').classList.toggle('hidden', listings.length !== 0); document.getElementById('resultCount').textContent = `${listings.length} ${listings.length === 1 ? 'listing' : 'listings'} available`; document.getElementById('clearFilters').classList.toggle('hidden', selectedCategory === 'all' && !searchTerm); }
+    function updateCategoryButtons() { document.querySelectorAll('.category-chip').forEach(button => { const active = button.dataset.category === selectedCategory; button.classList.toggle('bg-[#003A70]', active); button.classList.toggle('text-white', active); button.classList.toggle('bg-white', !active); button.classList.toggle('border', !active); button.classList.toggle('border-slate-200', !active); }); }
+    function updateProfileButton() { const profile = getJson(STORAGE_KEYS.profile, null); document.getElementById('loginButton').textContent = profile ? `Hi, ${profile.name.split(' ')[0]}` : 'Login with VIT ID'; }
+    const hostelBlocks = { men: ['A - Albert Einstein', 'B - Swami Vivekananda', 'C - Tagore', 'D - Mandela', 'E - C V Raman', 'F - Ramanujan', 'G - Socrates', 'H - JFK', 'J - JFK-2', 'K - Radhakrishnan', 'L - Netaji Subhas Chandra Bose', 'M - Quaid-e-Millat', 'N - Darwin', 'P - Sardar Patel', 'Q - Atal Bihari Vajpayee', 'R - M Karunanidhi', 'S - APJ Abdul Kalam', 'T - Jagadish Chandra Bose'], women: ['A - Indira Gandhi', 'C - Mother Teresa', 'D - Jhansi Rani', 'E - Ida Scudder', 'F - Aung San Suu Kyi / Sarojini Naidu', 'J - Sarojini Naidu'] };
+    let loginIntent = 'profile';
+    function updateHostelOptions() { const type = document.querySelector('input[name="hostelType"]:checked').value; const select = document.getElementById('profileHostelBlock'); select.innerHTML = `<option value="">Choose your ${type === 'men' ? "men's" : "women's"} hostel block</option>${hostelBlocks[type].map(block => `<option>${block}</option>`).join('')}`; document.querySelectorAll('input[name="hostelType"]').forEach(input => input.closest('label').classList.toggle('border-[#003A70]', input.checked)); }
+    function openLogin(intent = 'profile') { loginIntent = intent; document.getElementById('profileError').textContent = ''; document.getElementById('loginDialog').showModal(); }
+    function openProfile() { const profile = getJson(STORAGE_KEYS.profile, null); if (!profile) { openLogin(); return; } const rows = [['Name', profile.name], ['Registration number', profile.regNo], ['VIT email', profile.email], ['Hostel', `${profile.hostelBlock}, Room ${profile.roomNo}`], ['Phone', profile.phone], ['Contact preference', profile.contactPreference]]; document.getElementById('profileDetails').innerHTML = rows.map(([label, value]) => `<div class="flex items-start justify-between gap-4 py-3 text-sm"><dt class="font-semibold text-slate-500">${label}</dt><dd class="text-right font-semibold text-slate-800">${escapeHtml(value)}</dd></div>`).join(''); document.getElementById('profileDialog').showModal(); }
+    function openSell() { if (!getJson(STORAGE_KEYS.profile, null)) { showToast('Complete your VIT profile before posting an item.'); setTimeout(() => openLogin('sell'), 500); return; } document.getElementById('sellDialog').showModal(); }
+    document.querySelectorAll('.category-chip').forEach(button => button.addEventListener('click', () => { selectedCategory = button.dataset.category; updateCategoryButtons(); renderListings(); }));
+    const runSearch = value => { searchTerm = value.trim(); document.getElementById('searchInput').value = searchTerm; document.getElementById('mobileSearchInput').value = searchTerm; renderListings(); };
+    document.getElementById('searchForm').addEventListener('submit', event => { event.preventDefault(); runSearch(document.getElementById('searchInput').value); }); document.getElementById('mobileSearchForm').addEventListener('submit', event => { event.preventDefault(); runSearch(document.getElementById('mobileSearchInput').value); });
+    document.getElementById('clearFilters').addEventListener('click', () => { selectedCategory = 'all'; searchTerm = ''; updateCategoryButtons(); runSearch(''); }); document.getElementById('loginButton').addEventListener('click', openProfile); document.getElementById('sellButton').addEventListener('click', openSell);
+    document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => document.getElementById(button.dataset.close).close()));
+    document.getElementById('listingGrid').addEventListener('click', event => { const button = event.target.closest('.book-button'); if (!button || button.disabled) return; const bookings = getBookings(); if (!bookings.includes(button.dataset.id)) { bookings.push(button.dataset.id); setJson(STORAGE_KEYS.bookings, bookings); showToast('Item reserved. The seller will receive your request.'); renderListings(); } });
+    document.getElementById('sellForm').addEventListener('submit', event => { event.preventDefault(); const form = event.currentTarget; const profile = getJson(STORAGE_KEYS.profile, null); if (!form.checkValidity()) { document.getElementById('sellError').textContent = 'Please complete every listing detail.'; form.reportValidity(); return; } const item = { id: `user-${Date.now()}`, title: document.getElementById('itemTitle').value.trim(), category: document.getElementById('itemCategory').value, icon: categoryIcons[document.getElementById('itemCategory').value], location: document.getElementById('itemLocation').value.trim(), detail: document.getElementById('itemCondition').value, price: Number(document.getElementById('itemPrice').value), status: 'available', seller: profile.name }; const listings = getJson(STORAGE_KEYS.listings, []); listings.unshift(item); setJson(STORAGE_KEYS.listings, listings); form.reset(); document.getElementById('sellError').textContent = ''; document.getElementById('sellDialog').close(); selectedCategory = 'all'; searchTerm = ''; updateCategoryButtons(); renderListings(); showToast('Your listing is live on VLX.'); });
+    document.querySelectorAll('input[name="hostelType"]').forEach(input => input.addEventListener('change', updateHostelOptions));
+    document.getElementById('profileForm').addEventListener('submit', event => { event.preventDefault(); const form = event.currentTarget; const name = document.getElementById('profileName').value.trim(); const regNo = document.getElementById('profileRegNo').value.trim().toUpperCase(); const email = document.getElementById('profileEmail').value.trim().toLowerCase(); const hostelBlock = document.getElementById('profileHostelBlock').value; const roomNo = document.getElementById('profileRoomNo').value.trim(); const phone = document.getElementById('profilePhone').value.replace(/\D/g, ''); const contactPreference = document.getElementById('profileContact').value; const error = document.getElementById('profileError'); if (!form.checkValidity() || !hostelBlock) { error.textContent = 'Please complete every required profile detail.'; form.reportValidity(); return; } if (!/@(?:vitstudent|vit)\.ac\.in$/.test(email)) { error.textContent = 'Use your VIT email address ending in @vitstudent.ac.in or @vit.ac.in.'; return; } if (!/^\d{10}$/.test(phone)) { error.textContent = 'Enter a valid 10-digit phone number.'; return; } setJson(STORAGE_KEYS.profile, { name, regNo, email, hostelBlock, roomNo, phone, contactPreference }); form.reset(); updateHostelOptions(); document.getElementById('loginDialog').close(); updateProfileButton(); showToast('Your VLX profile is ready.'); if (loginIntent === 'sell') setTimeout(openSell, 250); });
+    document.getElementById('signOutButton').addEventListener('click', () => { localStorage.removeItem(STORAGE_KEYS.profile); document.getElementById('profileDialog').close(); updateProfileButton(); showToast('You are signed out from this browser.'); });
+    updateHostelOptions(); if (new URLSearchParams(location.search).get('sell') === '1') setTimeout(openSell, 200); updateProfileButton(); updateCategoryButtons(); renderListings();
+  </script>
 </body>
 </html>
