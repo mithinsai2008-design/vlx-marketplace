@@ -13,9 +13,9 @@
 </head>
 <body class="min-h-screen bg-[#F8F9FF] p-4 sm:p-8">
   <main class="mx-auto max-w-3xl overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-xl shadow-slate-200/80">
-    <header class="flex items-center justify-between gap-4 bg-[#003A70] p-6 text-white">
-      <div><p class="text-xs font-bold tracking-[.16em] text-blue-200">VIT STUDENT MARKETPLACE</p><h1 class="mt-1 text-2xl font-bold">VLX profile details</h1></div>
-      <a href="index.html" class="shrink-0 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold transition hover:bg-white/25">← Home</a>
+    <header class="flex items-center gap-4 bg-[#003A70] p-6 text-white">
+      <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-xl font-extrabold text-[#003A70]">V</div>
+      <div><p class="text-xs font-bold tracking-[.16em] text-blue-200">VIT STUDENT MARKETPLACE</p><h1 class="mt-1 text-2xl font-bold">Sign in to VLX</h1><p class="mt-1 text-sm text-blue-100">Complete your student profile to enter the marketplace.</p></div>
     </header>
     <form id="profileForm" class="space-y-7 p-6 sm:p-8" novalidate>
       <section>
@@ -72,8 +72,9 @@
       if (!/^[^\s@]+@vit(student)?\.ac\.in$/i.test(email)) { formError.textContent = 'Use a valid VIT email address ending in vit.ac.in or vitstudent.ac.in.'; formError.classList.remove('hidden'); return; }
       if (!/^\d{10}$/.test(phone)) { formError.textContent = 'Enter a valid 10-digit Indian phone number.'; formError.classList.remove('hidden'); return; }
       const profile = { name: $('fullName').value.trim(), regNo: $('regNo').value.trim(), email, hostelType: selectedHostelType, hostelBlock: $('blockDropdown').value, roomNo: $('roomNo').value.trim(), phone, contactPreference: document.querySelector('input[name="contactPreference"]:checked').value };
-      localStorage.setItem('vlx-profile-v1', JSON.stringify(profile)); window.location.href = new URLSearchParams(location.search).get('next') === 'sell' ? 'index.html?sell=1' : 'index.html';
+      localStorage.setItem('vlx-profile-v1', JSON.stringify(profile)); window.location.replace(new URLSearchParams(location.search).get('next') === 'sell' ? 'index.html?sell=1' : 'index.html');
     });
+    if (localStorage.getItem('vlx-profile-v1') && !new URLSearchParams(location.search).has('edit')) window.location.replace(new URLSearchParams(location.search).get('next') === 'sell' ? 'index.html?sell=1' : 'index.html');
   </script>
 </body>
 </html>
