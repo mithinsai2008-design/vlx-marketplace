@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="VLX is VIT Vellore's student marketplace.">
+  <title>VLX — VIT Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="auth-shell" class="auth-shell">
+    <section class="auth-aside" aria-label="About VLX">
+      <a class="brand hero-brand" href="/" aria-label="VLX home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>VL<span>X</span></span></a>
+      <div class="hero-copy">
+        <p class="eyebrow">VIT VELLORE · STUDENT MARKETPLACE</p>
+        <h1>Good things deserve a <em>next life.</em></h1>
+        <p>Buy, sell, and discover useful things within the VIT community. Your student profile keeps every exchange on campus.</p>
+        <div class="secure-note"><i></i><span>VIT email + one-time verification</span><small>SAFE CAMPUS DEALS</small></div>
+      </div>
+    </section>
+    <section class="auth-main">
+      <p id="server-status" class="server-status" aria-live="polite">Connecting to VLX…</p>
+      <section id="login-view" class="auth-view active" aria-labelledby="signup-heading">
+        <p class="eyebrow">STUDENT ACCESS</p><h2 id="signup-heading">Join VLX.</h2>
+        <p class="subtitle">Complete your profile once. Your VIT email and phone verification protect the marketplace.</p>
+        <form id="signup-form" novalidate>
+          <label class="field" for="name">FULL NAME<input id="name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name"><small id="name-error"></small></label>
+          <label class="field" for="email">VIT EMAIL<input id="email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="name@vitstudent.ac.in"><small id="email-error"></small></label>
+          <label class="field" for="phone">PHONE NUMBER<span class="phone-input"><b>+91</b><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit phone number"></span><small id="phone-error"></small></label>
+          <label class="field" for="hostel-wing">HOSTEL RESIDENCE<select id="hostel-wing" name="hostelWing"><option value="">Choose a residence</option><option value="men">Men’s Hostel</option><option value="ladies">Ladies’ Hostel</option></select><small id="hostel-wing-error"></small></label>
+          <label id="hostel-block-field" class="field" for="hostel-block" hidden>HOSTEL BLOCK<select id="hostel-block" name="hostelBlock" disabled></select><small id="hostel-block-error"></small></label>
+          <button id="signup-submit" class="primary-button" type="submit">Send verification code <span>→</span></button>
+        </form>
+        <p class="legal">By continuing, you agree to trade respectfully and meet only in safe campus locations.</p>
+      </section>
+      <section id="otp-view" class="auth-view" aria-labelledby="otp-heading">
+        <button id="back-login" class="back" type="button">← Edit profile</button>
+        <p class="eyebrow">ONE-TIME VERIFICATION</p><h2 id="otp-heading">Check your phone.</h2>
+        <p class="subtitle">Enter the six-digit code sent to <strong id="masked-phone"></strong>.</p>
+        <form id="otp-form" autocomplete="one-time-code"><div class="otp-inputs" aria-label="Six digit verification code"><input inputmode="numeric" aria-label="Digit 1" maxlength="1" autocomplete="one-time-code"><input inputmode="numeric" aria-label="Digit 2" maxlength="1"><input inputmode="numeric" aria-label="Digit 3" maxlength="1"><input inputmode="numeric" aria-label="Digit 4" maxlength="1"><input inputmode="numeric" aria-label="Digit 5" maxlength="1"><input inputmode="numeric" aria-label="Digit 6" maxlength="1"></div><p id="otp-message" class="otp-message" aria-live="polite"></p><button id="verify-submit" class="primary-button" type="submit">Verify and enter VLX <span>→</span></button></form>
+        <button id="resend-otp" class="text-button" type="button">Resend code <span id="resend-count"></span></button>
+      </section>
+    </section>
+  </main>
+
+  <main id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="VLX home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>VL<span>X</span></span></a>
+      <nav aria-label="Marketplace navigation">
+        <button class="nav active" type="button" data-view="home">⌂ &nbsp; Home</button>
+        <button class="nav" type="button" data-view="browse">⌕ &nbsp; Browse marketplace</button>
+        <button class="nav sell" type="button" data-view="sell">＋ &nbsp; Sell something</button>
+        <button class="nav" type="button" data-view="profile">◉ &nbsp; My profile</button>
+      </nav>
+      <div class="sidebar-note"><i></i> VERIFIED VIT COMMUNITY<br><small>MEET SAFELY ON CAMPUS</small></div>
+    </aside>
+    <section class="content">
+      <header><a class="brand mobile-brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>VL<span>X</span></span></a><span class="location">VIT VELLORE · TAMIL NADU</span><button id="logout" class="logout" type="button">Sign out ↗</button></header>
+      <section id="home-view" class="view active" aria-labelledby="home-heading">
+        <div class="heading"><div><p class="eyebrow">WELCOME BACK, <span id="first-name">STUDENT</span></p><h1 id="home-heading">Find your next <em>thing.</em></h1></div><p>Exclusively for verified VIT students.<br>Buy better. Sell smarter.</p></div>
+        <label class="search" for="home-search"><span>⌕</span><input id="home-search" type="search" placeholder="Search books, electronics, hostel essentials…"></label>
+        <div class="actions"><button type="button" data-view="browse"><i>⌕</i><span><small>LOOKING FOR SOMETHING?</small><strong>Browse campus finds</strong><em>Explore the marketplace →</em></span></button><button type="button" data-view="sell"><i>＋</i><span><small>GIVE IT A NEXT LIFE</small><strong>Sell an item</strong><em>List it in a minute →</em></span></button></div>
+        <div class="section-title"><div><p class="eyebrow">FRESH ON CAMPUS</p><h2>Recently listed</h2></div><button type="button" data-view="browse">See all →</button></div><div id="home-listings" class="cards compact" aria-live="polite"></div>
+      </section>
+      <section id="browse-view" class="view" aria-labelledby="browse-heading">
+        <div class="heading"><div><p class="eyebrow">THE CAMPUS MARKETPLACE</p><h1 id="browse-heading">Browse <em>everything.</em></h1></div><p>New items arrive all the time.<br>Meet and exchange on campus.</p></div>
+        <label class="search" for="browse-search"><span>⌕</span><input id="browse-search" type="search" placeholder="Search by item, category, or location…"></label>
+        <div id="categories" class="categories" aria-label="Listing categories"><button class="active" type="button" data-category="all">All</button><button type="button" data-category="academics">Academics</button><button type="button" data-category="tech">Tech</button><button type="button" data-category="essentials">Essentials</button><button type="button" data-category="fashion">Fashion</button><button type="button" data-category="other">Other</button></div>
+        <div id="browse-listings" class="cards" aria-live="polite"></div><p id="no-results" class="empty" hidden>No listings match that search yet. Try a different word or be the first to sell it.</p>
+      </section>
+      <section id="sell-view" class="view" aria-labelledby="sell-heading">
+        <div class="heading"><div><p class="eyebrow">SELL TO YOUR COMMUNITY</p><h1 id="sell-heading">List it in a <em>minute.</em></h1></div><p>Your name is shown only to verified VIT students.<br>Choose a safe pickup location.</p></div>
+        <form id="listing-form" class="listing-form">
+          <label class="wide" for="listing-title">ITEM TITLE<input id="listing-title" name="title" type="text" maxlength="100" required placeholder="Example: Casio FX-991ES calculator"></label>
+          <label for="listing-category">CATEGORY<select id="listing-category" name="category" required><option value="">Choose a category</option><option value="academics">Academics</option><option value="tech">Tech</option><option value="essentials">Hostel essentials</option><option value="fashion">Fashion</option><option value="other">Other</option></select></label>
+          <label for="listing-condition">CONDITION<select id="listing-condition" name="condition" required><option value="">Choose condition</option><option>New</option><option>Like new</option><option>Good</option><option>Used</option></select></label>
+          <label for="listing-price">ASKING PRICE (₹)<input id="listing-price" name="price" type="number" min="0" max="100000" required placeholder="0"></label>
+          <label for="listing-location">PICKUP LOCATION<input id="listing-location" name="location" type="text" maxlength="100" required placeholder="Example: SJT, Men’s Hostel, Ladies Hostel"></label>
+          <p class="legal">Only list items you own. Do not publish personal, financial, or unsafe information.</p><button class="primary-button" type="submit">Publish my listing <span>→</span></button>
+        </form>
+      </section>
+      <section id="product-view" class="view product" aria-label="Listing details"><div id="detail-art" class="art other" aria-hidden="true">✦</div><div><p id="detail-category" class="eyebrow"></p><h1 id="detail-title"></h1><h2 id="detail-price"></h2><p class="description">Contact the seller through VLX and complete the exchange in a public VIT campus location.</p><div class="seller"><i id="seller-initials"></i><span><strong id="detail-seller"></strong><small>Verified VIT student</small></span><b>✓ VERIFIED</b></div><p id="detail-location" class="location"></p><button id="interest" class="primary-button" type="button">I’m interested <span>→</span></button><button id="favorite" class="secondary-button" type="button">♡ Save for later</button></div></section>
+      <section id="profile-view" class="view" aria-labelledby="profile-heading">
+        <div class="heading"><div><p class="eyebrow">YOUR VERIFIED STUDENT ACCOUNT</p><h1 id="profile-heading">My <em>profile.</em></h1></div><p>Your private details are only used to<br>keep the marketplace safe.</p></div>
+        <article class="profile-card"><div id="avatar" class="avatar"></div><div><p class="eyebrow">VERIFIED VIT STUDENT</p><h2 id="profile-name"></h2><p id="profile-email"></p><span>✓ Campus verification complete</span></div></article>
+        <div class="stats"><div><b id="stat-listings">0</b><span>active listings</span></div><div><b id="stat-interests">0</b><span>items you’re interested in</span></div><div><b id="stat-saved">0</b><span>saved items</span></div></div>
+        <div class="details"><div><small>PHONE</small><strong id="profile-phone"></strong></div><div><small>RESIDENCE</small><strong id="profile-hostel"></strong></div><div><small>STATUS</small><strong class="verified">VIT verified</strong></div></div>
+        <div class="section-title"><div><p class="eyebrow">SELLER DASHBOARD</p><h2>My listings</h2></div><button type="button" data-view="sell">List another →</button></div><div id="profile-listings" class="profile-listings"></div>
+      </section>
+    </section>
+    <nav class="bottom-nav" aria-label="Mobile navigation"><button class="active" type="button" data-view="home">⌂<span>Home</span></button><button type="button" data-view="browse">⌕<span>Browse</span></button><button type="button" data-view="sell">＋<span>Sell</span></button><button type="button" data-view="profile">◉<span>Profile</span></button></nav>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
