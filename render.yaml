@@ -1,6 +1,19 @@
 services:
   - type: web
-    runtime: static
-    name: vlx-marketplace-site
+    runtime: node
+    name: vlx-marketplace
     buildCommand: echo "No build required"
-    staticPublishPath: .
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OTP_PROVIDER
+        value: twilio-verify
+      - key: OTP_SECRET
+        generateValue: true
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_VERIFY_SERVICE_SID
+        sync: false
